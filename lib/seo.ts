@@ -66,7 +66,7 @@ export function getOrganizationJsonLd(locale: Locale) {
     '@type': 'RealEstateAgent',
     name: 'SHERIAG',
     url: `${SITE_URL}/${locale}`,
-    logo: `${SITE_URL}/images/hero/gostivar-hero.jpg`,
+    logo: `${SITE_URL}/icon.svg`,
     description:
       'SHERIAG is a residential construction and real-estate development company in Gostivar, North Macedonia.',
     address: {

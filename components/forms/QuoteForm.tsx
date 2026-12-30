@@ -12,6 +12,23 @@ import { residences } from '@/data/residences';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
+function buildPrefilledMessage(locale: Locale, unit: string, floor: string) {
+  if (!unit) return '';
+  if (locale === 'mk') {
+    return floor
+      ? `Заинтересиран/а сум за Стан ${unit}, Кат ${floor}. Ве молам испратете ми понуда и детали.`
+      : `Заинтересиран/а сум за Стан ${unit}. Ве молам испратете ми понуда и детали.`;
+  }
+  if (locale === 'en') {
+    return floor
+      ? `I am interested in Apartment ${unit}, Floor ${floor}. Please send me an offer and availability details.`
+      : `I am interested in Apartment ${unit}. Please send me an offer and availability details.`;
+  }
+  return floor
+    ? `Jam i/e interesuar për Banesa ${unit}, Kati ${floor}. Ju lutem më dërgoni ofertën dhe detajet.`
+    : `Jam i/e interesuar për Banesa ${unit}. Ju lutem më dërgoni ofertën dhe detajet.`;
+}
+
 export function QuoteForm() {
   const t = useTranslations('forms');
   const tCommon = useTranslations('common');
@@ -21,6 +38,8 @@ export function QuoteForm() {
 
   const prefilledResidence = searchParams.get('residence') || '';
   const prefilledType = searchParams.get('type') || '';
+  const prefilledUnit = searchParams.get('unit') || '';
+  const prefilledFloor = searchParams.get('floor') || '';
 
   const [submitState, setSubmitState] = useState<
     'idle' | 'success' | 'error' | 'rate-limit'
@@ -65,7 +84,7 @@ export function QuoteForm() {
       apartmentType: prefilledType || '2br',
       budgetRange: 'flexible',
       preferredContact: 'phone',
-      message: '',
+      message: buildPrefilledMessage(locale, prefilledUnit, prefilledFloor),
       privacyConsent: false,
       websiteUrl: '',
     },
@@ -83,7 +102,10 @@ export function QuoteForm() {
     if (prefilledType && ['1br', '2br', '3br', 'penthouse', 'any'].includes(prefilledType)) {
       setValue('apartmentType', prefilledType);
     }
-  }, [prefilledResidence, prefilledType, setValue]);
+    if (prefilledUnit) {
+      setValue('message', buildPrefilledMessage(locale, prefilledUnit, prefilledFloor));
+    }
+  }, [locale, prefilledResidence, prefilledType, prefilledUnit, prefilledFloor, setValue]);
 
   const onSubmit = async (data: QuoteInputs) => {
     setSubmitState('idle');

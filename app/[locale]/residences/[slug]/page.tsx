@@ -43,6 +43,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Card, ResidenceCard } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { ConstructionTimeline } from '@/components/ui/Timeline';
+import { InteractiveFloorPlan } from '@/components/residences/InteractiveFloorPlan';
 import { Gallery, type GalleryPhoto } from '@/components/ui/Gallery';
 import { MapView } from '@/components/ui/MapView';
 import { ContactForm } from '@/components/forms/ContactForm';
@@ -384,6 +385,11 @@ export default async function ResidenceDetailPage({
           </div>
         </Container>
       </Section>
+
+      {/* 4.5 Interactive Floor Plan Explorer (for SHERIAG New Residence) */}
+      {isUnderConstruction && (
+        <InteractiveFloorPlan locale={locale} residenceSlug={residence.slug} />
+      )}
 
       {/* 5. Apartment Types */}
       <Section variant="default" spacing="lg">

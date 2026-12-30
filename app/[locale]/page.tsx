@@ -31,6 +31,7 @@ import { Gallery, type GalleryPhoto } from '@/components/ui/Gallery';
 import { MapView } from '@/components/ui/MapView';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { WhySheriagSection, type WhyFeatureItem } from '@/components/home/WhySheriagSection';
+import { InteractiveFloorPlan } from '@/components/residences/InteractiveFloorPlan';
 import { buildPageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
@@ -528,6 +529,14 @@ export default async function HomePage({
           </Container>
         </div>
       </section>
+
+      {/* =====================================================================
+          3.5. INTERACTIVE FLOOR PLAN EXPLORER (SHERIAG NEW RESIDENCE)
+      ====================================================================== */}
+      <InteractiveFloorPlan
+        locale={locale}
+        residenceSlug={newResidence?.slug || 'sheriag-new-residence'}
+      />
 
       {/* =====================================================================
           4. SPACIAZ "WHY SHERIAG" BENTO GRID WITH CUTOUT CORNERS (.elementor-element-06cb890)
