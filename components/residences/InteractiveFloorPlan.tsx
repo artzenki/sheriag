@@ -26,6 +26,7 @@ import { cn } from '@/lib/utils';
 interface InteractiveFloorPlanProps {
   locale: Locale;
   residenceSlug?: string;
+  embedded?: boolean;
 }
 
 const copyByLocale = {
@@ -141,6 +142,7 @@ const statusConfig: Record<
 export function InteractiveFloorPlan({
   locale,
   residenceSlug = 'sheriag-new-residence',
+  embedded = false,
 }: InteractiveFloorPlanProps) {
   const t = copyByLocale[locale];
   const [selectedFloorIdx, setSelectedFloorIdx] = useState(0);
@@ -198,10 +200,8 @@ export function InteractiveFloorPlan({
     };
   };
 
-  return (
-    <section className="px-3 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1680px] overflow-hidden rounded-[32px] bg-surface-dark py-14 text-surface sm:rounded-[48px] sm:py-20">
-        <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
+  const content = (
+    <>
           {/* Top Header Row — inspired by AEM Residence Explorer */}
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
@@ -508,8 +508,6 @@ export function InteractiveFloorPlan({
               );
             })}
           </div>
-        </div>
-      </div>
 
       {/* Unit Details Modal on Click */}
       {selectedUnit && (
@@ -667,6 +665,20 @@ export function InteractiveFloorPlan({
           </div>
         </div>
       )}
+    </>
+  );
+
+  if (embedded) {
+    return <div>{content}</div>;
+  }
+
+  return (
+    <section className="px-3 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1680px] overflow-hidden rounded-[32px] bg-surface-dark py-14 text-surface sm:rounded-[48px] sm:py-20">
+        <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          {content}
+        </div>
+      </div>
     </section>
   );
 }

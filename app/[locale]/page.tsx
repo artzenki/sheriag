@@ -499,7 +499,22 @@ export default async function HomePage({
               </div>
             )}
 
-            {/* Part B: Delivered Residences (01, 02, 03, 04) */}
+            {/* Part B: Interactive Floor Plan Explorer ("Gjeni banesën tuaj ideale.") */}
+            <InteractiveFloorPlan
+              locale={locale}
+              residenceSlug={newResidence?.slug || 'sheriag-new-residence'}
+              embedded
+            />
+          </Container>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          3.5. DELIVERED RESIDENCES SHOWCASE (01, 02, 03, 04)
+      ====================================================================== */}
+      <section className="px-3 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1680px] overflow-hidden rounded-[32px] bg-surface-dark py-20 text-surface sm:rounded-[50px] sm:py-28">
+          <Container>
             <div className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
               <SectionHeader
                 eyebrow={tHome('residencesSection.eyebrow')}
@@ -529,14 +544,6 @@ export default async function HomePage({
           </Container>
         </div>
       </section>
-
-      {/* =====================================================================
-          3.5. INTERACTIVE FLOOR PLAN EXPLORER (SHERIAG NEW RESIDENCE)
-      ====================================================================== */}
-      <InteractiveFloorPlan
-        locale={locale}
-        residenceSlug={newResidence?.slug || 'sheriag-new-residence'}
-      />
 
       {/* =====================================================================
           4. SPACIAZ "WHY SHERIAG" BENTO GRID WITH CUTOUT CORNERS (.elementor-element-06cb890)
